@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéAPI - Lucas Freire</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #222; color: #fff; }
+        input { padding: 10px; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; border-radius: 5px; border: none; background: #3182ce; color: white; cursor: pointer; }
+        #pokemon-card { margin-top: 30px; border: 1px solid #444; padding: 20px; display: inline-block; border-radius: 10px; display: none; }
+        img { width: 200px; }
+    </style>
+</head>
+<body class="flex flex-col gap-4">
+
+    <div>   
+        <h1>Busca Pokémon</h1>
+        
+        <input type="text" id="campo-busca" placeholder="Digite o nome ou ID">
+        <button id="btn-buscar">Buscar</button>
+    </div>
+
+    <div id="pokemon-card">
+        <h2 id="poke-nome" style="text-transform: uppercase;"></h2>
+        <img id="poke-img" src="" alt="Imagem do Pokémon">
+        <p id="poke-tipo"></p>
+    </div>
+
+    <p id="mensagem-erro" style="color: red; display: none;">Pokémon não encontrado!</p>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

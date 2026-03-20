@@ -4,30 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PokéAPI - Lucas Freire</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px; background: #222; color: #fff; }
-        input { padding: 10px; border-radius: 5px; border: none; }
-        button { padding: 10px 20px; border-radius: 5px; border: none; background: #3182ce; color: white; cursor: pointer; }
-        #pokemon-card { margin-top: 30px; border: 1px solid #444; padding: 20px; display: inline-block; border-radius: 10px; display: none; }
-        img { width: 200px; }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="flex flex-col gap-4">
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center">
 
-    <div>   
-        <h1>Busca Pokémon</h1>
-        
-        <input type="text" id="campo-busca" placeholder="Digite o nome ou ID">
-        <button id="btn-buscar">Buscar</button>
+    <div class="relative w-[600px] h-[800px] bg-no-repeat bg-center bg-contain flex flex-col items-center" 
+         style="background-image: url('pokedex.png');">
+
+        <div class="mt-20 flex flex-col items-center gap-2">
+            <h1 class="text-2xl font-bold text-gray-800 drop-shadow-md">Encontre o Pokémon!</h1>
+            <div class="flex gap-2">
+                <input type="text" id="campo-busca" placeholder="Nome/ID" 
+                       class="p-2 rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="btn-buscar" 
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition-colors">
+                    Buscar
+                </button>
+            </div>
+        </div>
+
+        <div id="pokemon-card" class="absolute hidden mt-12 bg-white p-4 rounded-lg relative h-[125px] w-[187px] top-[105px] right-[142px]">
+            <h2 id="poke-id" class="text-2xl font-bold text-gray-800"></h2>
+            <img id="poke-img" src="" alt="Imagem do Pokémon" class="object-contain w-full h-full absolute bottom-1">
+        </div>
+
+        <div class="mt-4 absolute top-[340px] right-[70px]">
+            <h2 id="poke-nome" class="uppercase text-xl font-bold text-white"></h2>
+        </div>
+        <div class="absolute top-[550px] right-[155px]">
+            <p id="poke-tipo" class="text-sm font-small text-white"></p>
+        </div>
+
+        <p id="mensagem-erro" class="absolute hidden text-red-600 font-bold mt-4 bg-white px-2 py-1 rounded bottom-[100px]">
+            Pokémon não encontrado!
+        </p>
+
     </div>
-
-    <div id="pokemon-card">
-        <h2 id="poke-nome" style="text-transform: uppercase;"></h2>
-        <img id="poke-img" src="" alt="Imagem do Pokémon">
-        <p id="poke-tipo"></p>
-    </div>
-
-    <p id="mensagem-erro" style="color: red; display: none;">Pokémon não encontrado!</p>
 
     <script src="scripts.js"></script>
 </body>

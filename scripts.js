@@ -26,14 +26,21 @@ async function buscarPokemon() {
         const tipos = dados.types.map(t => t.type.name).join('/');
         tipoTxt.innerText = `${tipos}`;
 
-        card.style.display = 'inline-block';
-        erro.style.display = 'none';
-
+        card.classList.remove('hidden');      
+        nomeTxt.parentElement.classList.remove('hidden'); 
+        tipoTxt.parentElement.classList.remove('hidden'); 
+        erro.classList.add('hidden');         
+        
     } catch (e) {
-        nomeTxt.style.display = 'none';
-        tipoTxt.style.display = 'none';
-        card.style.display = 'none';
-        erro.style.display = 'block';
+        card.classList.add('hidden');         
+        nomeTxt.parentElement.classList.add('hidden'); 
+        tipoTxt.parentElement.classList.add('hidden'); 
+        erro.classList.remove('hidden');
     }
 }
 btnBuscar.addEventListener('click', buscarPokemon);
+campoBusca.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        buscarPokemon();
+    };
+});

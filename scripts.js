@@ -23,13 +23,15 @@ async function buscarPokemon() {
         id.innerText = dados.id;
         nomeTxt.innerText = dados.name;
         imagemImg.src = dados.sprites.other['official-artwork'].front_default;
-        const tipos = dados.types.map(t => t.type.name).join(' / ');
+        const tipos = dados.types.map(t => t.type.name).join('/');
         tipoTxt.innerText = `${tipos}`;
 
         card.style.display = 'inline-block';
         erro.style.display = 'none';
 
     } catch (e) {
+        nomeTxt.style.display = 'none';
+        tipoTxt.style.display = 'none';
         card.style.display = 'none';
         erro.style.display = 'block';
     }
